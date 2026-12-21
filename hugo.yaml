@@ -1,0 +1,104 @@
+
+baseURL: "https://hddsj.github.io/"
+title: "HXD | Personal Homepage"
+theme: "PaperMod"
+
+defaultContentLanguage: zh
+defaultContentLanguageInSubdir: false
+
+enableRobotsTXT: true
+
+languages:
+  zh:
+    languageName: "中文"
+    languageCode: zh-cn
+    weight: 1
+    title: "HXD | 个人主页"
+
+    params:
+      profileMode:
+        enabled: true
+        title: "你好，我是 HXD"
+        subtitle: "人工智能硕士 | AI Engineer | Backend Developer"
+        buttons:
+          - name: 关于我
+            url: about/
+          - name: 项目经历
+            url: projects/
+
+    menu:
+      main:
+        - identifier: about
+          name: 关于我
+          url: about/
+          weight: 10
+        - identifier: projects
+          name: 项目经历
+          url: projects/
+          weight: 20
+        - identifier: research
+          name: 研究兴趣
+          url: research/
+          weight: 30
+        - identifier: posts
+          name: 技术博客
+          url: posts/
+          weight: 40
+        - identifier: resume
+          name: 简历
+          url: resume/
+          weight: 50
+
+  en:
+    languageName: "English"
+    languageCode: en-us
+    weight: 2
+    title: "HXD | Personal Homepage"
+
+    params:
+      profileMode:
+        enabled: true
+        title: "Hello, I'm HXD"
+        subtitle: "M.S. in Artificial Intelligence | AI Engineer | Backend Developer"
+        buttons:
+          - name: About Me
+            url: about/
+          - name: Projects
+            url: projects/
+
+    menu:
+      main:
+        - identifier: about
+          name: About
+          url: about/
+          weight: 10
+        - identifier: projects
+          name: Projects
+          url: projects/
+          weight: 20
+        - identifier: research
+          name: Research
+          url: research/
+          weight: 30
+        - identifier: posts
+          name: Blog
+          url: posts/
+          weight: 40
+        - identifier: resume
+          name: Resume
+          url: resume/
+          weight: 50
+
+params:
+  defaultTheme: light
+  ShowReadingTime: true
+  ShowCodeCopyButtons: true
+  ShowShareButtons: false
+  ShowPostNavLinks: true
+  ShowBreadCrumbs: true
+  ShowToc: true
+  ShowRssButtonInSectionTermList: true
+
+  socialIcons:
+    - name: github
+      url: "https://github.com/hddsj"
