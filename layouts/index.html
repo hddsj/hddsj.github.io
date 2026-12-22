@@ -7,65 +7,86 @@
   <!-- Hero -->
   <section class="home-hero">
     <div class="home-hero-content">
+
       {{ if $isZh }}
         <p class="home-eyebrow">PERSONAL WEBSITE · AI & RESEARCH</p>
+
         <h1>你好，我是何协达</h1>
-        <h2>AI Engineer <span>·</span> Aspiring Researcher</h2>
+
+        <h2>LLM & Agent Systems <span>·</span> AI Engineering</h2>
+
         <p class="home-intro">
           人工智能硕士，关注大语言模型、智能体系统与多模态人工智能。
-          希望将工程实践与学术研究结合，探索可靠且有实际价值的 AI 系统。
+          具备 AI 应用开发与后端工程实践经验，希望将工程实践与研究探索结合，
+          构建可靠且具有实际价值的 AI 系统。
         </p>
+
         <div class="home-tags">
           <span>LLM</span>
           <span>Agent Systems</span>
           <span>Multimodal AI</span>
           <span>RAG</span>
+          <span>Python</span>
         </div>
+
         <div class="home-actions">
           <a class="home-button primary" href="{{ "about/" | relLangURL }}">关于我</a>
           <a class="home-button secondary" href="{{ "projects/" | relLangURL }}">项目经历</a>
           <a class="home-button secondary" href="https://github.com/hddsj" target="_blank" rel="noopener">GitHub ↗</a>
         </div>
+
       {{ else }}
         <p class="home-eyebrow">PERSONAL WEBSITE · AI & RESEARCH</p>
+
         <h1>Hello, I'm Xieda He</h1>
-        <h2>AI Engineer <span>·</span> Aspiring Researcher</h2>
+
+        <h2>LLM & Agent Systems <span>·</span> AI Engineering</h2>
+
         <p class="home-intro">
-          I hold a Master's degree in Artificial Intelligence and am interested
+          I hold a Master's degree in Artificial Intelligence, with interests
           in large language models, agent systems, and multimodal AI.
-          I aim to bridge engineering practice and academic research
-          to build reliable and practical AI systems.
+          With experience in AI application development and backend engineering,
+          I aim to bridge engineering practice and research to build
+          reliable and practical AI systems.
         </p>
+
         <div class="home-tags">
           <span>LLM</span>
           <span>Agent Systems</span>
           <span>Multimodal AI</span>
           <span>RAG</span>
+          <span>Python</span>
         </div>
+
         <div class="home-actions">
           <a class="home-button primary" href="{{ "about/" | relLangURL }}">About Me</a>
           <a class="home-button secondary" href="{{ "projects/" | relLangURL }}">Projects</a>
           <a class="home-button secondary" href="https://github.com/hddsj" target="_blank" rel="noopener">GitHub ↗</a>
         </div>
       {{ end }}
+
     </div>
   </section>
 
+
   <!-- Research Interests -->
   <section class="home-section">
+
     <div class="home-section-heading">
       <span class="home-section-number">01</span>
       <h2>{{ if $isZh }}研究兴趣{{ else }}Research Interests{{ end }}</h2>
     </div>
 
     <div class="home-grid">
+
       <article class="home-card">
         <h3>LLM & Agent Systems</h3>
         <p>
           {{ if $isZh }}
-            关注智能体规划、工具调用、记忆机制、多智能体协作与系统可靠性。
+            关注智能体规划、工具调用、记忆机制、多智能体协作与 Agent 系统的可靠性。
           {{ else }}
-            Agent planning, tool use, memory mechanisms, multi-agent collaboration, and system reliability.
+            Interested in agent planning, tool use, memory mechanisms,
+            multi-agent collaboration, and agent system reliability.
           {{ end }}
         </p>
       </article>
@@ -74,9 +95,10 @@
         <h3>Multimodal AI</h3>
         <p>
           {{ if $isZh }}
-            关注视觉语言模型、复杂文档理解以及图文信息融合。
+            关注视觉语言模型、复杂文档理解以及图像与文本信息融合。
           {{ else }}
-            Vision-language models, document understanding, and multimodal information integration.
+            Interested in vision-language models, complex document understanding,
+            and the integration of visual and textual information.
           {{ end }}
         </p>
       </article>
@@ -85,9 +107,10 @@
         <h3>Retrieval-Augmented Generation</h3>
         <p>
           {{ if $isZh }}
-            关注混合检索、重排序、知识增强与检索系统的效果评估。
+            关注混合检索、重排序、知识增强以及检索增强生成系统的效果评估。
           {{ else }}
-            Hybrid retrieval, reranking, knowledge augmentation, and retrieval evaluation.
+            Interested in hybrid retrieval, reranking, knowledge augmentation,
+            and the evaluation of retrieval-augmented generation systems.
           {{ end }}
         </p>
       </article>
@@ -96,197 +119,306 @@
         <h3>Domain-specific AI</h3>
         <p>
           {{ if $isZh }}
-            探索大模型在金融信息理解、文档智能等专业场景中的应用。
+            探索大语言模型在金融信息理解、智能文档处理等专业场景中的应用。
           {{ else }}
-            Exploring LLM applications in financial information understanding and intelligent document processing.
+            Exploring applications of large language models in specialized
+            domains such as financial information understanding and
+            intelligent document processing.
           {{ end }}
         </p>
       </article>
+
     </div>
 
     <a class="home-more" href="{{ "research/" | relLangURL }}">
       {{ if $isZh }}了解研究兴趣 →{{ else }}Explore Research Interests →{{ end }}
     </a>
+
   </section>
+
 
   <!-- Selected Projects -->
   <section class="home-section">
+
     <div class="home-section-heading">
       <span class="home-section-number">02</span>
       <h2>{{ if $isZh }}精选项目{{ else }}Selected Projects{{ end }}</h2>
     </div>
 
     <div class="home-project-list">
-    <article class="home-project">
-      <div class="home-project-index">01</div>
-      <div>
-        <h3>
-          <a href="{{ "projects/my-open-deep-research/" | relLangURL }}">
-            My Deep Research Agent ↗
-          </a>
-        </h3>
-        <p>
-          {{ if $isZh }}
-            基于 LangGraph 构建的自主深度研究系统，结合三层图编排、
-            Hybrid RAG、自适应路由、研究记忆与 MCP 服务。
-          {{ else }}
-            A LangGraph-based autonomous research system featuring
-            hierarchical graph orchestration, hybrid RAG, adaptive routing,
-            research memory, and MCP integration.
-          {{ end }}
-        </p>
-        <div class="home-project-tech">
-          Python · LangGraph · Hybrid RAG · MCP · FastAPI
-        </div>
-        <a class="home-more"
-          href="https://github.com/hddsj/my_open_deep_research"
-          target="_blank"
-          rel="noopener">
-          GitHub Repository ↗
-        </a>
-      </div>
-    </article>
 
+      <!-- Project 1 -->
+      <article class="home-project">
+        <div class="home-project-index">01</div>
+
+        <div>
+          <h3>
+            <a href="{{ "projects/my-open-deep-research/" | relLangURL }}">
+              My Deep Research Agent ↗
+            </a>
+          </h3>
+
+          <p>
+            {{ if $isZh }}
+              基于 LangGraph 构建的自主深度研究智能体，实现研究问题拆解、
+              多源信息检索、上下文压缩与结构化报告生成。
+              系统结合分层工作流编排、Hybrid RAG、查询路由、
+              研究记忆与 MCP 服务化能力。
+            {{ else }}
+              A LangGraph-based deep research agent that automates
+              research planning, multi-source retrieval, context compression,
+              and structured report generation. Features include hierarchical
+              workflow orchestration, Hybrid RAG, query routing,
+              research memory, and MCP integration.
+            {{ end }}
+          </p>
+
+          <div class="home-project-tech">
+            Python · LangGraph · Hybrid RAG · MCP · ChromaDB
+          </div>
+
+          <a class="home-more"
+            href="https://github.com/hddsj/my_open_deep_research"
+            target="_blank"
+            rel="noopener">
+            GitHub Repository ↗
+          </a>
+        </div>
+      </article>
+
+
+      <!-- Project 2 -->
       <article class="home-project">
         <div class="home-project-index">02</div>
+
         <div>
           <h3>Financial LLM Evaluation</h3>
+
           <p>
             {{ if $isZh }}
-              面向金融情感分析任务，对多种金融领域语言模型和通用大模型进行数据集评测与结果分析。
+              面向金融情感分析任务，对金融领域预训练语言模型与通用大语言模型
+              进行数据集评测和对比分析，研究不同模型在金融文本理解任务中的表现。
             {{ else }}
-              Evaluation and analysis of financial and general-purpose language models on financial sentiment analysis benchmarks.
+              Evaluated and compared domain-specific financial language models
+              and general-purpose large language models on financial sentiment
+              analysis benchmarks, analyzing their performance on financial text understanding.
             {{ end }}
           </p>
-          <div class="home-project-tech">FinBERT · LLM · NLP · Evaluation</div>
+
+          <div class="home-project-tech">
+            FinBERT · LLM · NLP · Model Evaluation
+          </div>
         </div>
       </article>
 
+
+      <!-- Project 3 -->
       <article class="home-project">
         <div class="home-project-index">03</div>
+
         <div>
           <h3>RAG-enhanced Financial Decision System</h3>
+
           <p>
             {{ if $isZh }}
-              探索金融情绪信息、检索增强生成与 PPO 强化学习在智能投资决策中的结合。
+              探索金融情绪信息、检索增强生成与 PPO 强化学习在智能投资决策中的结合，
+              构建融合外部知识检索与决策策略优化的实验系统。
             {{ else }}
-              An exploratory system combining financial sentiment, retrieval augmentation, and PPO-based reinforcement learning for investment decisions.
+              Developed an exploratory framework combining financial sentiment
+              analysis, retrieval-augmented generation, and PPO-based
+              reinforcement learning for intelligent investment decision-making.
             {{ end }}
           </p>
-          <div class="home-project-tech">PyTorch · RAG · PPO · LLM</div>
+
+          <div class="home-project-tech">
+            PyTorch · RAG · PPO · LLM
+          </div>
         </div>
       </article>
 
+
+      <!-- Project 4 -->
       <article class="home-project">
         <div class="home-project-index">04</div>
+
         <div>
           <h3>Intelligent Document Processing</h3>
+
           <p>
             {{ if $isZh }}
-              面向企业进出口单据处理，开发 PDF 结构化解析、跨文档字段校验与 Excel 自动填充工具。
+              面向企业进出口报关单据处理，开发 PDF 发票与装箱单结构化解析工具，
+              实现跨文档字段提取、数据校验以及 Excel 自动填充，
+              提升单据处理效率。
             {{ else }}
-              A Python-based solution for structured PDF extraction, cross-document validation, and automated Excel generation.
+              Developed a document processing solution for import and export
+              customs workflows, supporting structured extraction from PDF
+              invoices and packing lists, cross-document validation,
+              and automated Excel generation.
             {{ end }}
           </p>
-          <div class="home-project-tech">Python · PDF Parsing · Data Validation · Excel</div>
+
+          <div class="home-project-tech">
+            Python · PDF Parsing · Data Validation · Excel
+          </div>
         </div>
       </article>
+
     </div>
 
     <a class="home-more" href="{{ "projects/" | relLangURL }}">
       {{ if $isZh }}查看全部项目 →{{ else }}View All Projects →{{ end }}
     </a>
+
   </section>
+
 
   <!-- Education & Experience -->
   <section class="home-section">
+
     <div class="home-section-heading">
       <span class="home-section-number">03</span>
       <h2>{{ if $isZh }}教育与工作经历{{ else }}Education & Experience{{ end }}</h2>
     </div>
 
     <div class="home-timeline">
+
       <article class="home-timeline-item">
-        <span class="home-period">2026.04 — {{ if $isZh }}至今{{ else }}Present{{ end }}</span>
+        <span class="home-period">
+          2026.04 — {{ if $isZh }}至今{{ else }}Present{{ end }}
+        </span>
+
         <div>
           <h3>Western Digital</h3>
+
           <p class="home-role">AI Software Engineer</p>
+
           <p>
             {{ if $isZh }}
-              开发进出口报关智能单证处理系统，识别解析率 100%，报关材料准备时间从 2h/天 缩减到 5min/天；同时参与生产线 SPC 验证与设备质量风险预测。
+              开发进出口报关智能单证处理系统，实现 PDF 单据结构化解析与自动填表。
+              在已覆盖的单据场景中，解析准确率达到 100%，
+              将报关材料准备时间从约 2 小时/天缩短至约 5 分钟/天。
+              同时参与生产线 SPC 验证与设备质量风险预测相关工作。
             {{ else }}
-              Built an intelligent customs document processing system (100% parsing accuracy, cutting prep time from 2h/day to 5min/day); also contributing to production-line SPC verification and equipment quality risk prediction.
+              Developed an intelligent customs document processing system
+              for structured PDF extraction and automated form filling.
+              Achieved 100% parsing accuracy on covered document cases and
+              reduced daily customs document preparation time from
+              approximately 2 hours to 5 minutes.
+              Also involved in production-line SPC validation and
+              equipment quality risk prediction.
             {{ end }}
           </p>
         </div>
       </article>
+
 
       <article class="home-timeline-item">
         <span class="home-period">2025.09 — 2026.01</span>
+
         <div>
-          <h3>{{ if $isZh }}郴州职业技术学院{{ else }}Chenzhou Polytechnic{{ end }}</h3>
+          <h3>
+            {{ if $isZh }}郴州职业技术学院{{ else }}Chenzhou Polytechnic{{ end }}
+          </h3>
+
           <p class="home-role">
             {{ if $isZh }}专任教师{{ else }}Full-time Lecturer{{ end }}
           </p>
+
           <p>
             {{ if $isZh }}
-              负责 AI 相关课程的讲授。
+              负责人工智能相关课程的教学工作。
             {{ else }}
-              Taught AI-related courses.
+              Taught courses related to artificial intelligence.
             {{ end }}
           </p>
         </div>
       </article>
 
+
       <article class="home-timeline-item">
         <span class="home-period">2022.09 — 2025.07</span>
+
         <div>
-          <h3>{{ if $isZh }}深圳大学{{ else }}Shenzhen University{{ end }}</h3>
+          <h3>
+            {{ if $isZh }}深圳大学{{ else }}Shenzhen University{{ end }}
+          </h3>
+
           <p class="home-role">
             {{ if $isZh }}人工智能硕士{{ else }}M.S. in Artificial Intelligence{{ end }}
           </p>
         </div>
       </article>
 
+
       <article class="home-timeline-item">
         <span class="home-period">2018.09 — 2022.07</span>
+
         <div>
-          <h3>{{ if $isZh }}厦门大学嘉庚学院{{ else }}Xiamen University Tan Kah Kee College{{ end }}</h3>
+          <h3>
+            {{ if $isZh }}
+              厦门大学嘉庚学院
+            {{ else }}
+              Xiamen University Tan Kah Kee College
+            {{ end }}
+          </h3>
+
           <p class="home-role">
-            {{ if $isZh }}计算机科学与技术本科{{ else }}B.Eng. in Computer Science and Technology{{ end }}
+            {{ if $isZh }}
+              计算机科学与技术本科
+            {{ else }}
+              B.Eng. in Computer Science and Technology
+            {{ end }}
           </p>
         </div>
       </article>
+
     </div>
 
     <a class="home-more" href="{{ "about/" | relLangURL }}">
       {{ if $isZh }}了解更多经历 →{{ else }}More About Me →{{ end }}
     </a>
+
   </section>
+
 
   <!-- Contact -->
   <section class="home-section home-contact">
+
     <div class="home-section-heading">
       <span class="home-section-number">04</span>
       <h2>{{ if $isZh }}保持联系{{ else }}Get in Touch{{ end }}</h2>
     </div>
+
     <p>
       {{ if $isZh }}
         欢迎交流人工智能研究、技术项目与合作机会。
       {{ else }}
-        Feel free to reach out for discussions about AI research, technical projects, and potential collaborations.
+        Feel free to reach out for discussions about AI research,
+        technical projects, and potential collaborations.
       {{ end }}
     </p>
+
     <div class="home-actions">
-      <a class="home-button primary" href="https://github.com/hddsj" target="_blank" rel="noopener">GitHub ↗</a>
+
+      <a class="home-button primary"
+        href="https://github.com/hddsj"
+        target="_blank"
+        rel="noopener">
+        GitHub ↗
+      </a>
+
       <a class="home-button secondary" href="mailto:459770648@qq.com">
         {{ if $isZh }}发邮件{{ else }}Email Me{{ end }}
       </a>
+
       <a class="home-button secondary" href="{{ "resume/" | relLangURL }}">
         {{ if $isZh }}个人简历{{ else }}Curriculum Vitae{{ end }}
       </a>
+
     </div>
+
   </section>
 
 </main>
+
 {{ end }}
