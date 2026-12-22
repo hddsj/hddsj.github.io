@@ -1,0 +1,35 @@
+{{- define "main" }}
+{{- $isZh := eq .Language.Lang "zh" }}
+{{- $pdf := "files/resume-zh.pdf" | relURL }}
+
+<article class="post-single">
+  <header class="post-header">
+    {{ partial "breadcrumbs.html" . }}
+    <h1 class="post-title">{{ .Title }}</h1>
+    {{- if .Description }}
+    <div class="post-description">{{ .Description }}</div>
+    {{- end }}
+  </header>
+
+  {{- if .Content }}
+  <div class="post-content md-content">
+    {{ .Content }}
+  </div>
+  {{- end }}
+
+  {{- if not $isZh }}
+  <p><em>English resume coming soon &mdash; showing the Chinese version below for now.</em></p>
+  {{- end }}
+
+  <div class="resume-actions">
+    <a class="home-button primary" href="{{ $pdf }}" download>
+      {{ if $isZh }}下载 PDF{{ else }}Download PDF{{ end }}
+    </a>
+  </div>
+
+  <div class="resume-viewer">
+    <iframe src="{{ $pdf }}" title="Resume PDF"></iframe>
+  </div>
+</article>
+
+{{- end }}

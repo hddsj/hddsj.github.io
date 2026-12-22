@@ -16,15 +16,18 @@ languages:
     title: "HXD | 个人主页"
 
     params:
+      description: "何协达（HXD）的个人主页：人工智能硕士，AI 软件工程师，关注 Agent 系统、检索增强生成与文档智能。"
       profileMode:
         enabled: true
-        title: "你好，我是 HXD"
-        subtitle: "人工智能硕士 | AI Engineer | Backend Developer"
+        title: "你好，我是何协达"
+        subtitle: "人工智能硕士 · AI 工程师 · 人工智能研究探索者"
         buttons:
           - name: 关于我
             url: about/
           - name: 项目经历
             url: projects/
+          - name: GitHub
+            url: "https://github.com/hddsj"
 
     menu:
       main:
@@ -56,15 +59,18 @@ languages:
     title: "HXD | Personal Homepage"
 
     params:
+      description: "Personal homepage of Xieda He (HXD): M.S. in Artificial Intelligence, AI Software Engineer, interested in agent systems, retrieval-augmented generation, and document AI."
       profileMode:
         enabled: true
-        title: "Hello, I'm HXD"
-        subtitle: "M.S. in Artificial Intelligence | AI Engineer | Backend Developer"
+        title: "Hello, I'm Xieda He"
+        subtitle: "M.S. in Artificial Intelligence · AI Engineer · Aspiring Researcher"
         buttons:
           - name: About Me
             url: about/
           - name: Projects
             url: projects/
+          - name: GitHub
+            url: "https://github.com/hddsj"
 
     menu:
       main:
@@ -85,7 +91,7 @@ languages:
           url: posts/
           weight: 40
         - identifier: resume
-          name: Resume
+          name: CV
           url: resume/
           weight: 50
 
@@ -102,3 +108,9 @@ params:
   socialIcons:
     - name: github
       url: "https://github.com/hddsj"
+
+  assets:
+    favicon: "favicon.ico"
+    favicon16x16: "favicon-16x16.png"
+    favicon32x32: "favicon-32x32.png"
+    apple_touch_icon: "apple-touch-icon.png"

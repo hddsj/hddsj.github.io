@@ -4,23 +4,35 @@ title: "About Me"
 description: "Personal introduction and education"
 ---
 
-Hello, I'm HXD.
+Hello, I'm Xieda He (HXD).
 
-I hold a Master's degree in Artificial Intelligence from Shenzhen University.
+I hold a Master's degree in Artificial Intelligence from Shenzhen University, and currently work as an AI Software Engineer at Western Digital.
 
-My interests include AI application development, agent systems, and intelligent document processing.
+## What I'm Looking For
+
+Open to AI engineering roles in industry, as well as RA or research collaboration opportunities focused on AI agents and LLM applications. Feel free to reach out.
 
 ## Education
 
-**Shenzhen University**
+**Shenzhen University** | M.S. in Artificial Intelligence | Sep 2022 – Jul 2025
 
-Master's Degree in Artificial Intelligence
+Completed research and industry internships during the program, with exposure to agent development, NLP, LLMs, computer vision, reinforcement learning, deep learning, and machine learning.
+
+**Xiamen University Tan Kah Kee College** | B.Eng. in Computer Science and Technology | Sep 2018 – Jul 2022
+
+First-class scholarship recipient; received multiple provincial- and national-level awards. Focused on backend development (Java).
 
 ## Work Experience
 
-**Western Digital**
+**Western Digital** | AI Software Engineer | Apr 2026 – Present
 
-Software Developer
+- Automated recognition and form-filling for customs declaration documents
+- Enhancements to production-line SPC verification
+- Product quality risk prediction based on equipment status parameters
+
+**Chenzhou Polytechnic** | Full-time Lecturer | Sep 2025 – Feb 2026
+
+Taught AI-related courses.
 
 ## Technical Interests
 
@@ -33,4 +45,4 @@ Software Developer
 
 ## Contact
 
-- GitHub: [My GitHub](https://github.com/你的用户名)
+- GitHub: [hddsj](https://github.com/hddsj)
