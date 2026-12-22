@@ -6,7 +6,7 @@ description: "个人介绍与教育背景"
 
 你好，我是何协达（HXD）。
 
-我毕业于深圳大学，获得人工智能硕士学位，目前在 Western Digital（西部数据）担任 AI 软件工程师。
+人工智能专业硕士（深圳大学），具备 Agent 系统研发 + Java 后端双背景。现担任 Western Digital（西部数据）的 AI 软件工程师，专注 AI 应用的探究与落地；熟悉基于 LangGraph 的多智能体设计、常用的 RAG 检索设计方法，能独立完成从 Agent 设计到服务化交付的全流程。
 
 ## 我在找什么
 
@@ -26,23 +26,44 @@ description: "个人介绍与教育背景"
 
 **Western Digital（西部数据）** ｜ AI 软件工程师 ｜ 2026.04 – 至今
 
-- 物流报关票据的自动化识别与填写
-- 生产线 SPC 验证的增强
-- 基于设备状态参数的产品质量风险预测
+面向企业进出口报关业务，开发基于 Python 的智能单证处理系统，实现商业发票（CI）与装箱单（PL）的 PDF 数据解析、跨文档关联校验及多类型 Excel 报关模板自动填充，支持本地文件和 OneDrive / SharePoint 云端文件处理。
 
-**郴州职业技术学院** ｜ 专任教师 ｜ 2025.09 – 2026.02
+- 基于 pdfplumber 实现多版式 PDF 结构化解析，适配不同单据格式
+- 设计跨文档一致性校验机制与业务规则引擎，结合 Decimal 精确计算与异常拒绝机制
+- 设计多模板 Excel 自动化填报，支持动态插行、分页与公式重算
+- 实现批次处理、SHA-256 文件完整性校验与异常隔离，保障数据可靠性
+- 集成 Selenium + SharePoint REST API，实现云端文件自动化处理
 
-负责 AI 相关课程的讲授。
+**项目成果**：识别解析率 100%，将进出口部门的报关材料准备时间从 2h/天 缩减到 5min/天。
+
+此外还在参与生产线 SPC 验证增强、基于设备状态参数的产品质量风险预测等工作。
+
+**郴州职业技术学院** ｜ 专任教师 ｜ 2025.09 – 2026.01
+
+负责计算机相关课程教学与实践指导，涵盖 Python 编程、软件开发及人工智能基础内容，并将大模型应用等前沿技术融入课程案例设计。
+
+## 实习经历
+
+**深圳市甄才智能科技有限公司** ｜ Agent 工程师 ｜ 2024.11 – 2025.02
+
+构建面向企业招聘场景的 Agentic AI 系统，设计 Tag Agent、Question Generator、Reviewer Agent 等 Multi-Agent Workflow，实现岗位需求解析、能力画像构建、自动出题与试卷生成；搭建向量检索知识库结合 RAG 降低生成幻觉；基于 GPT-4o 构建简历 PDF 结构化解析链路并自动回填表单。
+
+**京东科技** ｜ Java 后端工程师 ｜ 2023.11 – 2024.03
+
+负责海外钱包项目 SP Portal 模块开发，参与 Wallet-Core、Wallet-Identity 模块的 RPC 接口开发，负责国际化词典（i18n-dict）多语言词条建模。
+
+**广东省人工智能与数字经济实验室（深圳）** ｜ 实习学生 ｜ 2023.05 – 2023.11
+
+参与图像分割课题组（基于 U-Net 的道路裂缝分割）与金融科技课题组（ChatGPT、ChatGLM-6B、FinMA、FinGPT、FinBERT 等模型在金融文本情绪分析任务上的横向评测）。
 
 ## 技术方向
 
-- Python
-- Java
-- Large Language Models
-- AI Agent
-- Retrieval-Augmented Generation
-- Document AI
+- **AI Agent & LLM 应用**：LangGraph、LangChain、Multi-Agent、Agent Workflow、Tool Calling、Structured Output、Reflection、Prompt Engineering、RLHF
+- **RAG 与知识增强**：RAG、Hybrid Retrieval、Embedding、Vector Search、BM25、Rerank、ChromaDB
+- **大模型基础**：Transformer、SFT、LoRA/PEFT
+- **后端与工程化**：Python、FastAPI、Java、Spring Boot、Docker、REST API、PostgreSQL、MySQL、Redis、MyBatis-Plus、RPC、JWT、Maven
 
 ## 联系方式
 
 - GitHub: [hddsj](https://github.com/hddsj)
+- 邮箱: [459770648@qq.com](mailto:459770648@qq.com)
