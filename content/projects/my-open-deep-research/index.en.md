@@ -15,13 +15,13 @@ showToc: true
 TocOpen: true
 ---
 
-# My Deep Research Agent
-
 **A LangGraph-based Autonomous Deep Research System**
 
 An extensible multi-agent research system that decomposes complex research questions, conducts parallel retrieval across local knowledge bases and the web, compresses context, generates structured reports, and evaluates report quality.
 
 [GitHub Repository](https://github.com/hddsj/my_open_deep_research)
+
+<!--more-->
 
 ## 1. Project Overview
 

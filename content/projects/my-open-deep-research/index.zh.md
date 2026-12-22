@@ -15,13 +15,13 @@ showToc: true
 TocOpen: true
 ---
 
-# My Deep Research Agent
-
 **基于 LangGraph 的自主深度研究系统**
 
 一个面向复杂研究问题的多智能体系统。用户输入研究问题后，系统可以完成任务拆解、并行检索、本地知识库与 Web 信息整合、上下文压缩、报告生成及质量自评，最终输出带来源引用的结构化研究报告。
 
 [GitHub Repository](https://github.com/hddsj/my_open_deep_research)
+
+<!--more-->
 
 ## 1. Project Overview
 
