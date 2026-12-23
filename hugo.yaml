@@ -17,11 +17,11 @@ languages:
     title: "HXD | 个人主页"
 
     params:
-      description: "何协达（HXD）的个人主页：人工智能硕士，AI 软件工程师，关注 Agent 系统、检索增强生成与文档智能。"
+      description: "何协达（HXD）的个人主页：人工智能专业硕士，AI 软件工程师，关注LLM、 Agent 系统、多模态AI"
       profileMode:
         enabled: true
         title: "你好，我是何协达"
-        subtitle: "人工智能硕士 · AI 工程师 · 人工智能研究探索者"
+        subtitle: "人工智能专业硕士 · AI 工程师 · 人工智能研究探索者"
         buttons:
           - name: 关于我
             url: about/
@@ -60,11 +60,11 @@ languages:
     title: "HXD | Personal Homepage"
 
     params:
-      description: "Personal homepage of Xieda He (HXD): M.S. in Artificial Intelligence, AI Software Engineer, interested in agent systems, retrieval-augmented generation, and document AI."
+      description: "Personal homepage of Xieda He (HXD): M.S. in Artificial Intelligence, AI Software Engineer, with a focus on LLMs, agent systems, and multimodal AI."
       profileMode:
         enabled: true
         title: "Hello, I'm Xieda He"
-        subtitle: "M.S. in Artificial Intelligence · AI Engineer · Aspiring Researcher"
+        subtitle: "M.S. in Artificial Intelligence · AI Engineer · AI Research Explorer"
         buttons:
           - name: About Me
             url: about/
@@ -76,7 +76,7 @@ languages:
     menu:
       main:
         - identifier: about
-          name: About
+          name: About Me
           url: about/
           weight: 10
         - identifier: projects
@@ -84,11 +84,11 @@ languages:
           url: projects/
           weight: 20
         - identifier: research
-          name: Research
+          name: Research Interests
           url: research/
           weight: 30
         - identifier: posts
-          name: Blog
+          name: Technical Blog
           url: posts/
           weight: 40
         - identifier: resume
