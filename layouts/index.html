@@ -192,21 +192,26 @@
         <div class="home-project-index">02</div>
 
         <div>
-          <h3>Financial LLM Evaluation</h3>
+          <h3>
+            <a href="{{ "projects/financial-llm-evaluation/" | relLangURL }}">
+              Financial LLM Evaluation ↗
+            </a>
+          </h3>
 
           <p>
             {{ if $isZh }}
-              面向金融情感分析任务，对金融领域预训练语言模型与通用大语言模型
-              进行数据集评测和对比分析，研究不同模型在金融文本理解任务中的表现。
+              在金融大模型 FinGPT 基础上加入检索增强（RAG）模块，
+              在六个公开金融情感数据集上与 FinBERT、ChatGPT、LLaMA2 等
+              模型做系统对比评测，验证检索增强对金融文本理解的提升效果。
             {{ else }}
-              Evaluated and compared domain-specific financial language models
-              and general-purpose large language models on financial sentiment
-              analysis benchmarks, analyzing their performance on financial text understanding.
+              Built a retrieval-augmented (RAG) version of the financial LLM
+              FinGPT and benchmarked it against FinBERT, ChatGPT, LLaMA2 and
+              others on six public financial sentiment datasets.
             {{ end }}
           </p>
 
           <div class="home-project-tech">
-            FinBERT · LLM · NLP · Model Evaluation
+            FinGPT · RAG · LoRA · NLP
           </div>
         </div>
       </article>
@@ -217,21 +222,26 @@
         <div class="home-project-index">03</div>
 
         <div>
-          <h3>RAG-enhanced Financial Decision System</h3>
+          <h3>
+            <a href="{{ "projects/rag-financial-decision-system/" | relLangURL }}">
+              RAG-enhanced Financial Decision System ↗
+            </a>
+          </h3>
 
           <p>
             {{ if $isZh }}
-              探索金融情绪信息、检索增强生成与 PPO 强化学习在智能投资决策中的结合，
-              构建融合外部知识检索与决策策略优化的实验系统。
+              把 FinGPT 的新闻情绪判别结果接入 SAC 强化学习投资决策框架，
+              在真实股票数据上做消融实验和多方法对比回测，
+              验证情绪特征对强化学习策略收益与风险的影响。
             {{ else }}
-              Developed an exploratory framework combining financial sentiment
-              analysis, retrieval-augmented generation, and PPO-based
-              reinforcement learning for intelligent investment decision-making.
+              Fed FinGPT's news sentiment judgments into a SAC reinforcement-learning
+              investment framework, with ablation studies and multi-method comparison
+              backtests on real stock data.
             {{ end }}
           </p>
 
           <div class="home-project-tech">
-            PyTorch · RAG · PPO · LLM
+            FinGPT · SAC · Reinforcement Learning
           </div>
         </div>
       </article>
