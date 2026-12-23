@@ -23,13 +23,13 @@ An extensible multi-agent research system that decomposes complex research quest
 
 <!--more-->
 
-## 1. Project Overview
+## Situation
 
-This project explores how multi-agent collaboration and retrieval-augmented techniques can be combined to build an autonomous system for complex research tasks.
+A simple single-turn RAG setup quickly runs out of steam on complex research questions: one retrieval pass rarely surfaces everything needed, and there's no mechanism to judge whether the results are actually good enough or whether the query should be reformulated and retried. The question I wanted to explore: can multi-agent collaboration combined with retrieval-augmented techniques produce a system that genuinely handles complex research tasks, rather than a single "query once, answer once" loop?
 
-Unlike simple single-turn RAG applications, the system decomposes the research process into multiple stages and orchestrates agent execution through LangGraph.
+## Target
 
-Key capabilities include:
+The goal was an autonomous research system that, given a research question, could handle:
 
 - **Multi-Agent Orchestration:** Supervisor–Researcher collaboration for task decomposition and parallel research.
 - **Hybrid Retrieval:** Dense vector retrieval and BM25-based keyword retrieval.
@@ -38,7 +38,11 @@ Key capabilities include:
 - **Research Memory:** Storage and retrieval of historical research context.
 - **MCP Integration:** Exposing local knowledge retrieval as an MCP service.
 
-## 2. System Architecture
+The end output is a structured research report with source citations — not a paragraph of unsupported text.
+
+## Action
+
+### 1. System Architecture
 
 The system adopts a three-layer LangGraph orchestration structure:
 
@@ -46,7 +50,7 @@ The system adopts a three-layer LangGraph orchestration structure:
 2. Supervisor: Decomposes research tasks, dispatches research units, and aggregates results.
 3. Researcher: Performs retrieval, evidence processing, and research synthesis.
 
-### Main Workflow
+**Main Workflow**
 
 The main workflow includes:
 
@@ -59,7 +63,7 @@ The main workflow includes:
 
 LangGraph `interrupt()` enables Human-in-the-Loop review, allowing users to confirm or modify the research outline before execution.
 
-### Supervisor–Researcher Collaboration
+**Supervisor–Researcher Collaboration**
 
 The Supervisor dispatches research tasks through the `ConductResearch` tool.
 
@@ -67,11 +71,11 @@ Multiple Researcher tasks are executed concurrently using `asyncio.gather`.
 
 Each Researcher performs retrieval and information processing, then returns its findings to the Supervisor for further orchestration.
 
-## 3. Hybrid Retrieval
+### 2. Hybrid Retrieval
 
 The local knowledge base adopts a dual-retrieval architecture combining dense vector search and BM25.
 
-### Retrieval Pipeline
+**Retrieval Pipeline**
 
 1. PDF parsing with PyMuPDF.
 2. Semantic chunking with length-based fallback.
@@ -85,9 +89,9 @@ RRF is used instead of direct score weighting because vector distances and BM25 
 
 The Parent-Child design separates retrieval granularity from context granularity: child chunks improve matching precision, while parent chunks provide broader context.
 
-## 4. Adaptive and Corrective RAG
+### 3. Adaptive and Corrective RAG
 
-### Adaptive RAG
+**Adaptive RAG**
 
 Research iteration budgets are determined by query complexity:
 
@@ -97,7 +101,7 @@ Research iteration budgets are determined by query complexity:
 
 The initial classification also recommends a data source, and the result is cached in the graph state.
 
-### Corrective RAG
+**Corrective RAG**
 
 The system evaluates the relevance of retrieved observations.
 
@@ -105,7 +109,7 @@ When the proportion of irrelevant results exceeds 50%, it rewrites the query and
 
 The current relevance assessment still relies on keyword counting in free-form LLM outputs. Structured output is planned as a more reliable alternative.
 
-## 5. Adaptive Source Routing
+### 4. Adaptive Source Routing
 
 The project implements a LinUCB-based Contextual Bandit to select among three retrieval actions:
 
@@ -119,9 +123,9 @@ LLM-based routing is used during the initial cold-start stage, followed by LinUC
 
 The reward feedback path currently has a state-propagation issue across LangGraph subgraphs. Effective policy learning has therefore not yet been verified.
 
-## 6. Research Memory and MCP
+### 5. Research Memory and MCP
 
-### Research Memory
+**Research Memory**
 
 The system implements cross-research memory mechanisms, including:
 
@@ -130,7 +134,7 @@ The system implements cross-research memory mechanisms, including:
 - Hierarchical summarization
 - Time-decayed memory ranking
 
-### MCP Integration
+**MCP Integration**
 
 FastMCP exposes local knowledge retrieval as an independent MCP service over Streamable HTTP.
 
@@ -143,7 +147,7 @@ Both modes maintain consistent tool names, descriptions, and parameter schemas.
 
 The system raises an explicit error when the MCP service is unavailable rather than silently falling back to Direct mode.
 
-## 7. Engineering Practices
+### 6. Engineering Practices
 
 A major engineering focus of this project is identifying silent failures in complex agent workflows.
 
@@ -157,7 +161,9 @@ Several issues have been investigated, fixed, and covered by targeted tests:
 
 Pytest-based tests are used to verify the expected behavior and prevent regressions.
 
-## 8. Technology Stack
+## Result
+
+### Technology Stack
 
 | Category | Technologies |
 |---|---|
@@ -173,7 +179,7 @@ Pytest-based tests are used to verify the expected behavior and prevent regressi
 | Deployment | Docker, Docker Compose |
 | Testing | pytest |
 
-## 9. Current Limitations and Future Work
+### Current Limitations and Future Work
 
 Several areas remain under development:
 
@@ -186,7 +192,11 @@ Several areas remain under development:
 
 A complete labeled retrieval benchmark is not yet available, so no quantitative retrieval improvement is claimed at this stage.
 
-## 10. Project Links
+### Lessons Learned
+
+The biggest lesson from this project: the most dangerous failures in a complex agent system aren't the ones that throw an error — they're the ones where the pipeline completes successfully but some step quietly didn't do what it was supposed to, like a rewritten query that never actually gets used, or a cache that silently drifts out of sync with the index. These silent failures are more dangerous than explicit errors precisely because everything looks fine on the surface. The fix was to turn every suspicion into an assertable pytest case rather than eyeballing logs — which shifted how I think about testing, from "does the feature work" to "is the feature actually taking effect."
+
+### Project Links
 
 - [GitHub Repository](https://github.com/hddsj/my_open_deep_research)
 - [README](https://github.com/hddsj/my_open_deep_research#readme)

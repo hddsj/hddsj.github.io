@@ -20,7 +20,7 @@ Grounded in my master's thesis research at Shenzhen University. For financial te
 
 <!--more-->
 
-## 1. Project Overview
+## Situation
 
 Financial sentiment analysis — judging whether a piece of news, a wire headline, or a social media post is bullish, bearish, or neutral for a given stock or sector — is a foundational task in quantitative investing and market-sentiment monitoring. Applying LLMs directly to this task runs into a few recurring problems:
 
@@ -28,9 +28,13 @@ Financial sentiment analysis — judging whether a piece of news, a wire headlin
 - Financial news text is often short (a headline, a one-line wire update) and lacks surrounding context, so the model can only go by the literal wording, without being able to factor in industry trends or recent company developments.
 - Even a model specifically fine-tuned for finance (like FinGPT) has its knowledge frozen at training time — it can't keep up with real-time market information, and further fine-tuning is costly and slow, which doesn't scale well to frequently emerging knowledge gaps.
 
-All three point in the same direction: instead of making the model memorize financial knowledge, it's better to let it "look things up" on demand at inference time. That's the core reason this project uses retrieval-augmented generation (RAG) rather than continuing to stack fine-tuning.
+## Target
 
-## 2. Method — RAG-FinGPT
+All three point in the same direction: instead of making the model memorize financial knowledge, it's better to let it "look things up" on demand at inference time. The goal was to validate whether retrieval-augmented generation (RAG) could substitute for further fine-tuning — improving financial sentiment accuracy without retraining the model — and to test this systematically across six public datasets rather than just one or two cherry-picked scenarios.
+
+## Action
+
+### 1. Method — RAG-FinGPT
 
 RAG-FinGPT builds on a financially fine-tuned FinGPT (LLaMA base with LoRA fine-tuning), adding a retrieval-augmentation module in front of its inference pipeline, in three stages:
 
@@ -40,7 +44,7 @@ RAG-FinGPT builds on a financially fine-tuned FinGPT (LLaMA base with LoRA fine-
 
 The core design trade-off here: **knowledge freshness is handled by maintaining the retrieval index, not by retraining the model.** The knowledge base can be updated at any time without retraining; continuing to rely on fine-tuning for new knowledge would require a new training run every time, which loses on both cost and latency compared to the retrieval approach.
 
-## 3. Experiments
+### 2. Experiments
 
 Evaluated systematically on six public financial sentiment datasets, covering both sentence-level and entity-level tasks:
 
@@ -53,7 +57,9 @@ Baselines covered three categories:
 - General-purpose LLMs: ChatGPT, ChatGLM2, LLaMA2;
 - The original FinGPT, without retrieval augmentation.
 
-## 4. Results
+## Result
+
+### Results
 
 RAG-FinGPT outperformed the non-retrieval-augmented FinGPT on nearly every dataset and task type, and generally outperformed the general-purpose LLM baselines as well. Some representative numbers:
 
@@ -65,7 +71,7 @@ An **ablation study** (with vs. without the retrieval module) showed precision, 
 
 **Case study**: for a financial text concerning Grasim, the model without retrieval augmentation classified it as neutral; with retrieval augmentation, the model pulled in background context about the company's recent quarterly financial decline and correctly reclassified the text as negative — a concrete illustration of how the retrieved background knowledge changes the outcome.
 
-## 5. Technology Stack
+### Technology Stack
 
 | Category | Technologies |
 |---|---|
@@ -75,7 +81,11 @@ An **ablation study** (with vs. without the retrieval module) showed precision, 
 | Baselines | FinBERT, FinancialBERT, ChatGPT, ChatGLM2, LLaMA2 |
 | Language | Python |
 
-## 6. Limitations and Future Work
+### Limitations and Future Work
 
 - The current knowledge base's background material has limited coverage; sentiment judgments on cases that require deeper industry background still have room to improve.
 - A promising next step is incorporating more structured, information-dense sources — such as financial reports — into the retrieval knowledge base, beyond plain-text background material, to further improve accuracy on complex cases.
+
+### Lessons Learned
+
+This project confirmed a somewhat counterintuitive conclusion: **improving an LLM's performance in a vertical domain doesn't always require more training — supplying it with background knowledge is often the more cost-effective lever.** The gain from retrieval augmentation was noticeably larger on entity-level tasks than sentence-level ones, which clarified for me that the real value of RAG is filling in the context a model is missing, not generically boosting model capability — the more a task depends on specific background information to get right, the more retrieval augmentation has to offer.
