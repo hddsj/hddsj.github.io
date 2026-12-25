@@ -16,17 +16,17 @@
         <h2>LLM & Agent Systems <span>·</span> AI Engineering</h2>
 
         <p class="home-intro">
-          人工智能硕士，关注大语言模型、智能体系统与多模态人工智能。
+          人工智能专业硕士，关注大语言模型、智能体系统与多模态人工智能。
           具备 AI 应用开发与后端工程实践经验，希望将工程实践与研究探索结合，
           构建可靠且具有实际价值的 AI 系统。
         </p>
 
         <div class="home-tags">
           <span>LLM</span>
+          <span>RAG</span>
           <span>Agent Systems</span>
           <span>Multimodal AI</span>
-          <span>RAG</span>
-          <span>Python</span>
+          <span>后端</span>
         </div>
 
         <div class="home-actions">
@@ -52,10 +52,10 @@
 
         <div class="home-tags">
           <span>LLM</span>
+          <span>RAG</span>
           <span>Agent Systems</span>
           <span>Multimodal AI</span>
-          <span>RAG</span>
-          <span>Python</span>
+          <span>Backend</span>
         </div>
 
         <div class="home-actions">
@@ -80,7 +80,18 @@
     <div class="home-grid">
 
       <article class="home-card">
-        <h3>LLM & Agent Systems</h3>
+        <h3>LLM</h3>
+        <p>
+          {{ if $isZh }}
+            探究大语言模型的原理、训练等。
+          {{ else }}
+            Explore the underlying principles and training methods of large language models.
+          {{ end }}
+        </p>
+      </article>
+
+      <article class="home-card">
+        <h3>Agent Systems</h3>
         <p>
           {{ if $isZh }}
             关注智能体规划、工具调用、记忆机制、多智能体协作与 Agent 系统的可靠性。
@@ -308,17 +319,19 @@
 
           <p>
             {{ if $isZh }}
-              开发进出口报关智能单证处理系统，实现 PDF 单据结构化解析与自动填表。
+              1.开发进出口报关智能单证处理系统，实现PDF票据单据结构化解析与报关自动填表。
               在已覆盖的单据场景中，解析准确率达到 100%，
-              将报关材料准备时间从约 2 小时/天缩短至约 5 分钟/天。
-              同时参与生产线 SPC 验证与设备质量风险预测相关工作。
+              将报关材料准备时间从约2小时/天缩短至约5分钟/天。
+              
+              2.参与生产线 SPC 验证与设备质量风险预测相关工作。
             {{ else }}
-              Developed an intelligent customs document processing system
-              for structured PDF extraction and automated form filling.
-              Achieved 100% parsing accuracy on covered document cases and
-              reduced daily customs document preparation time from
+              1. Developed an intelligent customs document processing system
+              for structured PDF extraction and automated form filling,
+              achieving 100% parsing accuracy on covered document cases and
+              reducing daily customs document preparation time from
               approximately 2 hours to 5 minutes.
-              Also involved in production-line SPC validation and
+
+              2. Also involved in production-line SPC validation and
               equipment quality risk prediction.
             {{ end }}
           </p>
