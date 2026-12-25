@@ -16,7 +16,7 @@ TocOpen: true
 
 **A reinforcement-learning investment decision system augmented with LLM-based sentiment analysis**
 
-Also grounded in my master's thesis research at Shenzhen University, and a direct extension of the [Financial LLM Evaluation]({{< relref "/projects/financial-llm-evaluation" >}}) project: this system feeds a financial LLM's sentiment judgments into a reinforcement-learning investment framework, with systematic ablation experiments and multi-method comparison backtests on real stock data.
+Grounded in my master's thesis research at Shenzhen University: this system feeds a financial LLM's sentiment judgments into a reinforcement-learning investment framework, with systematic ablation experiments and multi-method comparison backtests on real stock data.
 
 <!--more-->
 

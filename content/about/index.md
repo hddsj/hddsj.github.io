@@ -16,7 +16,7 @@ description: "个人介绍与教育背景"
 
 **深圳大学** ｜ 人工智能硕士 ｜ 2022.09 – 2025.07
 
-在读期间有科研实习与大厂实习经历，涉及 Agent 开发、NLP、LLM、CV、强化学习、深度学习、机器学习等多个方向。
+在读期间有科研机构实习与大厂实习经历，涉及 Agent 开发、NLP、LLM、CV、强化学习、深度学习、机器学习等多个方向。
 
 **厦门大学嘉庚学院** ｜ 计算机科学与技术本科 ｜ 2018.09 – 2022.07
 
@@ -46,22 +46,26 @@ description: "个人介绍与教育背景"
 
 **深圳市甄才智能科技有限公司** ｜ Agent 工程师 ｜ 2024.11 – 2025.02
 
-构建面向企业招聘场景的 Agentic AI 系统，设计 Tag Agent、Question Generator、Reviewer Agent 等 Multi-Agent Workflow，实现岗位需求解析、能力画像构建、自动出题与试卷生成；搭建向量检索知识库结合 RAG 降低生成幻觉；基于 GPT-4o 构建简历 PDF 结构化解析链路并自动回填表单。
+构建面向企业招聘场景的 Agentic AI 系统，设计 Tag Agent、Question Generator、Reviewer Agent 等 Multi-Agent Workflow，实现岗位需求解析、能力画像构建、自动出题与试卷生成；基于 GPT-4o 构建简历 PDF 结构化解析链路并自动回填表单。
 
 **京东科技** ｜ Java 后端工程师 ｜ 2023.11 – 2024.03
 
-负责海外钱包项目 SP Portal 模块开发，参与 Wallet-Core、Wallet-Identity 模块的 RPC 接口开发，负责国际化词典（i18n-dict）多语言词条建模。
+- 参与海外钱包项目SP Portal平台开发，实现了新用户（Merchant和Agent）注册数的统计和首页展示。
+- 参与 Wallet-Core、Wallet-Identity模块的RPC接口开发。
 
 **广东省人工智能与数字经济实验室（深圳）** ｜ 实习学生 ｜ 2023.05 – 2023.11
 
-参与图像分割课题组（基于 U-Net 的道路裂缝分割）与金融科技课题组（ChatGPT、ChatGLM-6B、FinMA、FinGPT、FinBERT 等模型在金融文本情绪分析任务上的横向评测）。
+- 主持了道路裂缝分割项目，经过大量调研后，选择使用U-Net神经网络实现道路裂缝图像像素级语义分割。
+<br>
+
+- 参与金融科技课题，完成ChatGPT、ChatGLM-6B、FinMA、FinGPT、FinBERT 等模型在金融文本情绪分析任务上的横向评测。
 
 ## 技术方向
 
 - **AI Agent & LLM 应用**：LangGraph、LangChain、Multi-Agent、Agent Workflow、Tool Calling、Structured Output、Reflection、Prompt Engineering、RLHF
 - **RAG 与知识增强**：RAG、Hybrid Retrieval、Embedding、Vector Search、BM25、Rerank、ChromaDB
 - **大模型基础**：Transformer、SFT、LoRA/PEFT
-- **后端与工程化**：Python、FastAPI、Java、Spring Boot、Docker、REST API、PostgreSQL、MySQL、Redis、MyBatis-Plus、RPC、JWT、Maven
+- **后端与工程化**：Python、FastAPI、Java、Spring Boot、Docker、REST API、PostgreSQL、MySQL、Redis、MyBatis-Plus、RPC、JWT、Maven、Android SDK、C++、Node.JS
 
 ## 联系方式
 

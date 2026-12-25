@@ -3,89 +3,104 @@
 title: "Financial LLM Evaluation"
 date: 2026-12-23
 draft: false
-description: "RAG-FinGPT, a retrieval-augmented financial sentiment analysis method, benchmarked against leading financial language models and general-purpose LLMs on six public datasets."
+description: "How large language models perform on financial sentiment analysis: a systematic benchmark against leading financial pretrained models and general-purpose LLMs on six public datasets."
 tags:
-  - Python
-  - FinGPT
-  - RAG
-  - LoRA
+  - Financial LLMs
+  - General-Purpose LLMs
+  - Financial Models
+  - Sentiment Analysis
   - NLP
 showToc: true
 TocOpen: true
 ---
 
-**Retrieval-augmented financial text sentiment analysis**
+**A systematic benchmark of large language models for financial sentiment analysis**
 
-Grounded in my master's thesis research at Shenzhen University. For financial text sentiment analysis, I built a retrieval-augmented module on top of the financial LLM FinGPT, then systematically benchmarked it against financial pretrained models and general-purpose large language models on six public financial sentiment datasets.
+A research paper I wrote during my master's studies. For financial text sentiment analysis, I grouped the available pretrained models into three categories — financial sentiment classification models, general-purpose LLMs, and financial LLMs — and ran a systematic comparison across six public datasets, covering both sentence-level and entity-level tasks.
 
 <!--more-->
 
 ## Situation
 
-Financial sentiment analysis — judging whether a piece of news, a wire headline, or a social media post is bullish, bearish, or neutral for a given stock or sector — is a foundational task in quantitative investing and market-sentiment monitoring. Applying LLMs directly to this task runs into a few recurring problems:
+Financial sentiment analysis — judging whether a piece of news, an announcement, or a tweet is bullish, bearish, or neutral for a given stock or sector — is key to understanding market trends and investor sentiment. Early approaches relied on hand-built sentiment lexicons, and later machine-learning models still needed heavy manual feature engineering and struggled to capture textual context.
 
-- General-purpose LLMs (ChatGPT, LLaMA2, etc.) haven't specifically learned financial terminology and domain conventions, so they tend to misjudge cases that require industry background to interpret correctly — e.g., "earnings missed expectations but the stock rallied after hours."
-- Financial news text is often short (a headline, a one-line wire update) and lacks surrounding context, so the model can only go by the literal wording, without being able to factor in industry trends or recent company developments.
-- Even a model specifically fine-tuned for finance (like FinGPT) has its knowledge frozen at training time — it can't keep up with real-time market information, and further fine-tuning is costly and slow, which doesn't scale well to frequently emerging knowledge gaps.
+The arrival of large language models opened up new possibilities, but the pretrained models available for the financial domain had already split into three distinct tracks: BERT-based models fine-tuned specifically for financial sentiment classification (e.g., FinBERT), general-purpose LLMs with no financial-specific optimization (e.g., ChatGPT), and financial LLMs fine-tuned on top of general-purpose LLMs using financial data (e.g., FinGPT). These three categories differ in parameter count, training approach, and intended use case, but there was no systematic benchmark answering the practical question of which type to use, and under what text conditions.
 
 ## Target
 
-All three point in the same direction: instead of making the model memorize financial knowledge, it's better to let it "look things up" on demand at inference time. The goal was to validate whether retrieval-augmented generation (RAG) could substitute for further fine-tuning — improving financial sentiment accuracy without retraining the model — and to test this systematically across six public datasets rather than just one or two cherry-picked scenarios.
+The goal was to run a systematic benchmark across all three categories — covering both sentence-level (overall sentiment) and entity-level (sentiment toward a specific company/sector) tasks — on six public datasets spanning the full spectrum from clean, formal news text to informal, noisy tweets full of abbreviations and links. The aim was to inform the practical question of "which type of model to use," rather than looking at one or two models on one or two datasets in isolation.
 
 ## Action
 
-### 1. Method — RAG-FinGPT
+### 1. Model Selection and Categorization
 
-RAG-FinGPT builds on a financially fine-tuned FinGPT (LLaMA base with LoRA fine-tuning), adding a retrieval-augmentation module in front of its inference pipeline, in three stages:
+Models evaluated, in three categories:
 
-1. **Knowledge base construction**: Financial background material (domain terminology, company background information) is split into semantically coherent chunks, embedded into vectors, and indexed for retrieval.
-2. **Retrieval**: For each piece of text to be analyzed, a coarse Top-K cosine-similarity search pulls the most relevant background chunks from the knowledge base, which are then re-ranked with a Cross-Encoder to make sure the top results are genuinely relevant rather than merely topically adjacent.
-3. **Augmented generation**: The re-ranked background knowledge is concatenated with the original text into an augmented prompt, which is fed into FinGPT for the final sentiment classification (positive / negative / neutral).
+- **Financial sentiment classification models**: FinBERT, FinancialBERT. Both are built on a general-domain pretrained BERT, further pretrained on financial news corpora, and fine-tuned on the Financial PhraseBank dataset — each capable of only a single task.
+- **General-purpose LLMs**: ChatGPT, ChatGLM2, LLaMA2. All trained on general corpora with no financial-domain optimization.
+- **Financial LLMs**: FinGPTv31 (ChatGLM2 + LoRA fine-tuning), FinGPTv32 (LLaMA2 + LoRA fine-tuning), FinMA (LLaMA fine-tuned on financial instruction data). Built on general-purpose LLMs, further trained on financial data using parameter-efficient fine-tuning (LoRA).
 
-The core design trade-off here: **knowledge freshness is handled by maintaining the retrieval index, not by retraining the model.** The knowledge base can be updated at any time without retraining; continuing to rely on fine-tuning for new knowledge would require a new training run every time, which loses on both cost and latency compared to the retrieval approach.
+### 2. Data Preparation
 
-### 2. Experiments
+Six public financial sentiment datasets, roughly ordered from "formal and clean" to "informal and noisy":
 
-Evaluated systematically on six public financial sentiment datasets, covering both sentence-level and entity-level tasks:
+- **FPB**: Financial news sentences — formal, domain-specific language.
+- **TFNS**: Finance-related tweets, containing noise such as `$TICKER` identifiers and hyperlinks.
+- **FiQA**: Financial news and microblog headlines, supporting both sentence-level and entity-level labels.
+- **NWGI**: Labeled by ChatGPT.
+- **SAFT**: Highly informal tweets with heavy abbreviation use (e.g., "bec" for because, "spx" for the S&P 500).
+- **SEntFiN**: Human-annotated news headlines specifically labeled at the entity level; roughly half the sentences involve multiple entities, sometimes with conflicting sentiments.
 
-- **Sentence-level (overall sentiment)**: FPB (Financial PhraseBank), TFNS (Twitter Financial News Sentiment), FiQA, NWGI.
-- **Entity-level (sentiment toward a specific company/entity)**: FiQA (entity-level subset), SEntFiN, SAFT.
+All labels were unified into three categories (positive/neutral/negative), and evaluation was done only on each dataset's test split, with no additional training or tuning.
 
-Baselines covered three categories:
+### 3. Prompt Design
 
-- Financial pretrained models: FinBERT, FinancialBERT;
-- General-purpose LLMs: ChatGPT, ChatGLM2, LLaMA2;
-- The original FinGPT, without retrieval augmentation.
+Models were assumed to have already completed pretraining and fine-tuning, so no parameters were updated during the experiments — this better reflects each model's stability across datasets as-is. Because different models expect different instruction formats, separate prompt templates were designed for ChatGPT, ChatGLM2/FinGPT, and LLaMA2/FinMA, with separate templates for the sentence-level and entity-level tasks as well.
+
+### 4. Metrics and Analysis Dimensions
+
+Five metrics were used — Accuracy, Precision, Recall, F1, and MAE — with analysis from four angles: metric comparison tables, box plots for distribution and stability, confusion matrices for specific misclassification patterns, and qualitative example analysis to see concretely why a model got something right or wrong — each repeated for both the sentence-level and entity-level tasks.
 
 ## Result
 
-### Results
+### Sentence-Level Sentiment Analysis
 
-RAG-FinGPT outperformed the non-retrieval-augmented FinGPT on nearly every dataset and task type, and generally outperformed the general-purpose LLM baselines as well. Some representative numbers:
+No single model wins across every dataset; performance tracks closely with how "clean" the text is:
 
-- **FPB (sentence-level)**: RAG-FinGPT scored 0.954 accuracy, versus 0.948 for the original FinGPT.
-- **FiQA (sentence-level)**: 0.958, versus 0.949 for the original FinGPT.
-- **FiQA (entity-level)**: a larger jump — from 0.907 (original FinGPT) to 0.949. The bigger gain on the entity-level task makes sense, since entity-level judgments depend more heavily on contextual background information, which is exactly what retrieval supplies.
+- On the clean, formal FPB dataset, the financial sentiment classification model (FinancialBERT, 0.954 accuracy) performed best — even beating much larger LLMs — because it was trained specifically on similar text, and FPB sentences don't require much contextual reasoning.
+- As text shifts from formal news to informal, noisy tweets (TFNS → FiQA → NWGI → SAFT), both the classification models and general-purpose LLMs degrade noticeably, while financial LLMs (the FinGPT family) consistently hold up better, showing some resilience to noise.
+- General-purpose LLMs performed moderately overall but had the smallest spread across datasets (the tightest box plots) — despite not being tuned for financial tasks, they showed the most stable generalization.
 
-An **ablation study** (with vs. without the retrieval module) showed precision, recall, and F1 all improving across the board over the original FinGPT, confirming the gain comes from the retrieved background knowledge rather than other factors.
+### Confusion Matrices and the Effect of Fine-Tuning
 
-**Case study**: for a financial text concerning Grasim, the model without retrieval augmentation classified it as neutral; with retrieval augmentation, the model pulled in background context about the company's recent quarterly financial decline and correctly reclassified the text as negative — a concrete illustration of how the retrieved background knowledge changes the outcome.
+Both the classification models and general-purpose LLMs tend to misclassify positive and negative sentiment as neutral; LLaMA2 in particular showed a clear "optimism bias," frequently classifying neutral or even negative content as positive.
+
+A notable finding: comparing the same base model before and after fine-tuning (ChatGLM2 vs. FinGPTv31, LLaMA2 vs. FinGPTv32/FinMA) showed a dramatic accuracy improvement from financial fine-tuning. Moreover, FinGPTv31 (based on ChatGLM2) and FinGPTv32 (based on LLaMA2) — two models with completely different base architectures — ended up with remarkably similar performance after fine-tuning. This suggests that **whether a model has been fine-tuned on financial data matters more than what base architecture it started from.**
+
+### Example Analysis
+
+For a sentence like "a company obtained an environmental permit and will build a new power plant," general-purpose LLMs tend to read it as neutral (treating it as routine administrative activity), while financially-aware models recognize that "obtaining a permit, building a new plant" usually signals a positive outlook in a financial context, and correctly classify it as positive. Conversely, for a tweet with a link and a rhetorical tone about Tesla recalling Model X cars over a seat issue, financial LLMs correctly read it as negative, while general models get thrown off by the complex sentence structure. These examples show that financial domain knowledge and robustness to complex/noisy text are two distinct capabilities, and classification models, general LLMs, and financial LLMs each lean on a different one.
+
+### Entity-Level Sentiment Analysis
+
+Financial sentiment classification models can't handle entity-level analysis since they're single-task only. General-purpose and financial LLMs can do it by adjusting the prompt, and perform close to their sentence-level numbers on FiQA (one entity per sentence). But on SEntFiN, where a single sentence often involves multiple entities with potentially conflicting sentiment — e.g., "ICRA holds a negative outlook for the metal and power sectors," where "metal" and "power sectors" should be negative but ICRA itself (as the entity expressing the view) should be neutral — all models tend to blur the sentiments of different entities together and label everything negative. This shows a clear remaining limitation in current models' ability to disentangle per-entity sentiment within a single sentence.
 
 ### Technology Stack
 
 | Category | Technologies |
 |---|---|
-| Base model | FinGPT (LLaMA + LoRA fine-tuning) |
-| Retrieval | Embedding-based vector search, Top-K cosine similarity, Cross-Encoder re-ranking |
+| Financial sentiment classification models | FinBERT, FinancialBERT (BERT architecture) |
+| General-purpose LLMs | ChatGPT, ChatGLM2, LLaMA2 |
+| Financial LLMs | FinGPTv31 (ChatGLM2+LoRA), FinGPTv32 (LLaMA2+LoRA), FinMA (fine-tuned LLaMA) |
 | Evaluation datasets | FPB, TFNS, FiQA, NWGI, SAFT, SEntFiN |
-| Baselines | FinBERT, FinancialBERT, ChatGPT, ChatGLM2, LLaMA2 |
-| Language | Python |
+| Metrics | Accuracy, Precision, Recall, F1, MAE |
 
 ### Limitations and Future Work
 
-- The current knowledge base's background material has limited coverage; sentiment judgments on cases that require deeper industry background still have room to improve.
-- A promising next step is incorporating more structured, information-dense sources — such as financial reports — into the retrieval knowledge base, beyond plain-text background material, to further improve accuracy on complex cases.
+- The benchmark covers a limited set of models and datasets; results may carry some bias and don't cover every type of financial text.
+- Prompt wording, few-shot examples, and similar factors affect model performance, but weren't deeply explored in this study.
+- There are currently almost no financial LLMs specifically fine-tuned for entity-level sentiment analysis — a gap worth addressing.
 
 ### Lessons Learned
 
-This project confirmed a somewhat counterintuitive conclusion: **improving an LLM's performance in a vertical domain doesn't always require more training — supplying it with background knowledge is often the more cost-effective lever.** The gain from retrieval augmentation was noticeably larger on entity-level tasks than sentence-level ones, which clarified for me that the real value of RAG is filling in the context a model is missing, not generically boosting model capability — the more a task depends on specific background information to get right, the more retrieval augmentation has to offer.
+This benchmark confirmed a few things for me: **there's no single best model** — the right choice depends on how "clean" the text is and how much the task depends on financial domain knowledge, not on parameter count or category label alone. A more surprising finding was that **fine-tuning data matters more than base architecture** — two architecturally different models converged to similar performance after the same financial fine-tuning, which reshaped how I'd now evaluate a "financial LLM": look at its fine-tuning data and method first, not just its parameter count or base-model lineage. I also learned that a single metrics table hides a lot — confusion matrices and concrete example analysis are usually what actually reveal a model's real failure modes (an "optimism bias," or an inability to separate multiple entities' sentiment), a habit I've kept for model evaluation work since.
